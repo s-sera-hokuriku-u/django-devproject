@@ -1,0 +1,89 @@
+
+
+{% extends 'main/base.html' %}
+
+{% block title %}投稿詳細{% endblock %}
+
+{% block content %}
+
+<!-- 投稿詳細 -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h2 class="mb-0">投稿詳細</h2>
+    </div>
+
+    <div class="card-body">
+        <p><strong>投稿者：</strong>{{ post.author.username }}</p>
+
+        <p><strong>本文：</strong></p>
+        <p>{{ post.content|linebreaksbr }}</p>
+
+        <p class="text-muted mb-3">
+            投稿日時：{{ post.created_at }}
+        </p>
+
+        {% if user == post.author %}
+            <a href="{% url 'post_edit' post.pk %}"
+               class="btn btn-warning">編集</a>
+
+            <a href="{% url 'post_delete' post.pk %}"
+               class="btn btn-danger">削除</a>
+        {% endif %}
+
+        <a href="{% url 'timeline' %}"
+           class="btn btn-secondary">投稿一覧に戻る</a>
+    </div>
+</div>
+
+<!-- いいね -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h3 class="mb-0">いいね</h3>
+    </div>
+
+    <div class="card-body">
+        <a href="{% url 'like_post' post.pk %}"
+           class="btn btn-outline-primary">
+            {% if user in post.likes.all %}
+                ♥ いいねを取り消す
+            {% else %}
+                ♡ いいね
+            {% endif %}
+        </a>
+
+        <span class="ms-2">{{ post.likes.count }} いいね</span>
+    </div>
+</div>
+
+<!-- コメント -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h3 class="mb-0">コメント</h3>
+    </div>
+
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary">
+                コメントする
+            </button>
+        </form>
+    </div>
+
+    <div class="card-footer">
+        <h4>コメント一覧</h4>
+
+        {% for comment in post.comments.all %}
+            <div class="border rounded p-3 mb-2">
+                <strong>{{ comment.author }}</strong>
+                <p class="mb-0">{{ comment.text }}</p>
+            </div>
+        {% empty %}
+            <p class="text-muted">まだコメントはありません。</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}

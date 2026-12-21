@@ -1,0 +1,6 @@
+asgiref @ file:///C:/Users/task_djE2YAcbSYO6f_0/croot/asgiref_1785999594621/work
+Django @ file:///C:/Users/task_TZSbCDNjQxqi0_0/croot/django_1786012832079/work
+django-debug-toolbar==9.0.0
+python-dotenv @ file:///C:/Users/task_dQdA2VHyQwWZ3_0/croot/python-dotenv_1786023515060/work
+sqlparse @ file:///C:/Users/task_178791226096287/croot/sqlparse_1787912348248/work
+waitress @ file:///C:/Users/dev-admin/buildout/croot/waitress_1760018787499/work
